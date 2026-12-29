@@ -25,7 +25,7 @@
 <div class="field"><label for="sales">Expected transactions</label><div class="value"><input id="sales" type="number" min="0" max="1000000" step="1" value="20" inputmode="numeric"></div><small>How many sales on market day?</small></div>
 <div class="field"><label for="target">Target profit</label><div class="value"><span>£</span><input id="target" type="number" min="0" max="1000000" step="0.01" value="100" inputmode="decimal"></div><small>Before income tax and exclusions.</small></div>
 </div><div id="error" class="error" role="alert" hidden>Enter a valid non-negative number for every field. Transactions must be a whole number; the percentage must be 0–100.</div>
-<div class="actions"><button type="button" class="secondary" id="reset">Reset example</button><button type="button" class="secondary" id="print">Print estimate</button></div></form></section>
+<div class="actions"><button type="button" class="secondary" id="resetExample">Reset example</button><button type="button" class="secondary" id="print">Print estimate</button></div></form></section>
 <section class="card results" aria-labelledby="results-h" aria-live="polite"><h2 id="results-h">Your estimate</h2><p class="helper">Based on your figures • before tax</p><div class="key-result"><label for="profit">Estimated event profit</label><output id="profit" class="profit">£104.40</output><p id="status" class="status">Your expected sales cover your costs.</p></div>
 <div class="summary"><div class="mini"><label for="breakeven">Sales to break even</label><output id="breakeven">7</output></div><div class="mini"><label for="targetCount">Sales for target profit</label><output id="targetCount">20</output></div></div>
 <div class="breakdown"><div><span>Revenue</span><output id="revenue">£240.00</output></div><div><span>Direct costs</span><output id="direct">£80.00</output></div><div><span>Payment fees</span><output id="fees">£5.60</output></div><div><span>Fixed event costs</span><output id="eventCosts">£50.00</output></div><div><span>Contribution per sale</span><output id="contribution">£7.72</output></div></div>
@@ -46,7 +46,7 @@ function calc(){
  set('status',c<0?'Each additional sale loses money at these inputs.':c===0?'Each sale contributes nothing toward fixed costs.':p<0?'Your expected sales do not cover your costs.':'Your expected sales cover your costs.');
  const lo=Math.round(v.sales*.75),hi=Math.round(v.sales*1.25);set('lowLabel',lo+' sales (−25%, rounded)');set('highLabel',hi+' sales (+25%, rounded)');set('lowProfit',money(c*lo-event));set('highProfit',money(c*hi-event));
 }
-$('calc').addEventListener('input',calc);$('calc').addEventListener('submit',e=>e.preventDefault());$('reset').addEventListener('click',()=>{$('calc').reset();calc();});$('print').addEventListener('click',()=>window.print());calc();
+$('calc').addEventListener('input',calc);$('calc').addEventListener('submit',e=>e.preventDefault());$('resetExample').addEventListener('click',()=>{$('calc').reset();calc();});$('print').addEventListener('click',()=>window.print());calc();
 })();
 </script>
 </body>
